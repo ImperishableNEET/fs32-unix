@@ -1,4 +1,4 @@
-# Research Unix V6 on Field Station 32
+# Research Unix V6 for Field Station 32
 
 Research Unix Sixth Edition boots from an RK05 disk through a software PDP-11 running on the Field Station 32 guest CPU.
 
