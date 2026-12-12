@@ -23,10 +23,14 @@ In the Field Station 32 fiction, Torment Nexus, LLC developed the Unix and DOS e
 
 **Everybit** is the bundled terminal edition of Absolute 64’s Cellular Automaton cartridge. At the Unix prompt, type `everybit` and press Enter. In Everybit, press Enter for a Life generation or type `h` and press Enter for the [1996 campaign and machine guide](#what-is-the-absolute-64).
 
+![EVERYBIT running the Cellular Automaton cartridge in Unix V6](screenshots/everybit.png)
+
 - [Download the standalone HTML player](https://github.com/ImperishableNEET/fs32-unix/releases/latest/download/FS32-Unix-V6.html) and open it in a desktop browser.
 - [Download the cartridge](https://github.com/ImperishableNEET/fs32-unix/releases/latest/download/FS32-Unix-V6.fc32) and mount it in the stock Field Station 32 launcher.
 
 The player opens at a restored Unix shell. Click inside the terminal, type `fsfetch` or `echo field | wc`, and press Enter. Commands can take several seconds at the stock instruction budget. Choose **Cold boot** to load the kernel from disk. Disk writes last for the session.
+
+![fsfetch drawing the Field Station 32 in the Unix shell](screenshots/fsfetch.png)
 
 ## Programs inside the cartridge
 
