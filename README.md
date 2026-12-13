@@ -56,4 +56,36 @@ To rebuild an added command, run `chdir /tmp`, then `cc /usr/src/name.c`, and mo
 
 See [the source and license notices](NOTICE.md), [the PyPDP11 MIT license](reference/LICENSE), and [the Caldera license](reference/Caldera-license.pdf).
 
+## Production N32 cartridge
+
+The production N32 port cold-boots the v0.1.1 release disk using an
+integer PDP-11 interpreter compiled directly from C to MIPS I. The guest
+emulates PDP instruction and trap handling, memory mapping, RK05 disk I/O
+and the terminal. The cartridge supplies the disk from ROM. Up to 3,072
+sectors can be changed in RAM per boot.
+
+Use Python 3, Zig 0.13.0, and the production Field Station 32 checkout
+in the adjacent `field-station-32` directory, or pass `--station`.
+Run this from the Unix repository with the published
+`FS32-Unix-V6.fc32` from v0.1.1.
+
+```powershell
+python n32/build.py --release FS32-Unix-V6.fc32
+```
+
+Open `n32/local/FS32-Unix-V6.html` or mount
+`n32/local/FS32-Unix-V6.n32` in the production N32 launcher. At the
+`@` bootstrap prompt, enter `unix`. Use the arrows to move around the
+keyboard, E to type, Shift+E for a capital letter, Space for a space,
+F to erase a character, and Enter to submit. At the shell, `stty -lcase`
+disables the historical uppercase-terminal mode.
+
+Run the build with `--trace` and run `node n32/test-boot.cjs` for
+the cold-boot and command tests. In the stock machine the bootstrap prompt
+appeared at vblank 111 and the shell at vblank 841, including pad input.
+The test verified `pwd`, a pipe, and file write/readback with zero overruns
+over 2,935 vblanks. Peak use was 564,480 cycles and the mean was 320,513.
+The cartridge includes the notices and Caldera PDF. In the HTML player,
+append `#licenses` to view them.
+
 This product includes software developed or owned by Caldera International, Inc.
